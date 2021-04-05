@@ -44,7 +44,7 @@ by the law of total probability.
 
 ### Neural networks
 
-The OI module uses two neural networks that estimate overall value and immediate value. They are called _OVL_ (overall value learner) and _IVL_ (immediate value learner) respectively. An OVL-IVL pair is trained for a specific number of players and decks. For the remainder of this section, we will consider the number of players <img src="https://render.githubusercontent.com/render/math?math=N"> and the number of decks <img src="https://render.githubusercontent.com/render/math?math=D"> (either 1 or 2) fixed. We also define the quantities <img src="https://render.githubusercontent.com/render/math?math=H=min(10, (52D-1)/N)">, which is the maximum hand size, and <img src="https://render.githubusercontent.com/render/math?math=C=\lfloor(N-1)/2\rfloor">. Lastly, <img src="https://render.githubusercontent.com/render/math?math=c"> will always denote a card in hand.
+The OI module uses two neural networks that estimate overall value and immediate value. They are called _OVL_ (overall value learner) and _IVL_ (immediate value learner) respectively. An OVL-IVL pair is trained for a specific number of players and decks. For the remainder of this section, we will consider the number of players <img src="https://render.githubusercontent.com/render/math?math=N"> and the number of decks <img src="https://render.githubusercontent.com/render/math?math=D"> (either 1 or 2) fixed. We also define the quantity <img src="https://render.githubusercontent.com/render/math?math=H=min(10, (52D-1)/N)">, which is the maximum hand size. Lastly, <img src="https://render.githubusercontent.com/render/math?math=c"> will always denote a card in hand.
 
 #### OVL
 The features and dimensions for the input layer of the OVL are listed below. They are all discrete and encoded as one-hots.
@@ -79,7 +79,7 @@ Cards not seen in led suit | <img src="https://render.githubusercontent.com/rend
 Cards not seen in <img src="https://render.githubusercontent.com/render/math?math=c">'s suit | <img src="https://render.githubusercontent.com/render/math?math=13D">
 <img src="https://render.githubusercontent.com/render/math?math=c">'s adjusted number (see above) | <img src="https://render.githubusercontent.com/render/math?math=13D">
 <img src="https://render.githubusercontent.com/render/math?math=c">'s matching copies not seen | <img src="https://render.githubusercontent.com/render/math?math=D-1">
-Cancels required (see above) | 0 if <img src="https://render.githubusercontent.com/render/math?math=D=1">, <img src="https://render.githubusercontent.com/render/math?math=C"> if <img src="https://render.githubusercontent.com/render/math?math=D=2">
+Cancels required (see above) | 0 if <img src="https://render.githubusercontent.com/render/math?math=D=1">, <img src="https://render.githubusercontent.com/render/math?math=\lfloor(N-1)/2\rfloor"> if <img src="https://render.githubusercontent.com/render/math?math=D=2">
 
 The output of the IVL is a single value between 0 and 1 estimating <img src="https://render.githubusercontent.com/render/math?math=p_I(c)">. Again, the final activation function is sigmoid, and all others are ReLU.
 
