@@ -83,7 +83,7 @@ Cancels required (see above) | 0 if <img src="https://render.githubusercontent.c
 
 The output of the IVL is a single value between 0 and 1 estimating <img src="https://render.githubusercontent.com/render/math?math=p_I(c)">. Again, the final activation function is sigmoid, and all others are ReLU.
 
-#### Metaparameters and training
+#### Hyperparameters and training
 
 The OVL and IVL are put into an OI module and are trained together on many games. <img src="https://render.githubusercontent.com/render/math?math=N"> AI players are put in a game, all hooked up to this same OI module and feeding data into its OVL and IVL. Since the OVL and IVL are estimating conditional probabilities of a card winning tricks, the "truth" values of these probabilities are set to 1 or 0 depending on whether that card did or did not win the trick respectively. The data used per epoch is always the data coming from some number of full games.
 
